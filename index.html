@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trees &amp; BST Self-Assessment</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0e241d;--pn:#163529;--dk:#0f2b21;--ln:#2d5c49;--tx:#f2f6f1;--mu:#9fc6b3;--am:#f2b84b;--gd:#5fd68f;--bd:#ff7a6b;--mono:ui-monospace,Menlo,Consolas,monospace}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 600px at 50% -10%,#1b4636,var(--bg)) fixed;color:var(--tx);font:20px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:980px;margin:0 auto;padding:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.nd:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.home{min-height:calc(100vh - 40px);display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-content:center}
+.card{background:var(--pn);border:2px solid var(--ln);border-top:10px solid var(--c);border-radius:22px;padding:60px 20px;text-align:center;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--c);box-shadow:0 18px 40px #0008}
+.card span{font-size:48px;font-weight:800}
+.card small{font-size:21px;color:var(--mu)}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.back{background:none;border:2px solid var(--ln);border-radius:12px;padding:8px 16px;transition:border-color .15s}
+.back:hover{border-color:var(--am)}
+.bar{flex:1;height:10px;background:var(--pn);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--am);transition:width .4s}
+.top span{font-weight:700;font-size:22px}
+.qc{background:var(--pn);border:2px solid var(--ln);border-radius:22px;padding:28px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{transform:scale(.6)}}
+h1{font-size:80px;margin:0;line-height:1.1}
+h2{font-size:30px;line-height:1.3;margin:0 0 14px}
+u{text-decoration-color:var(--am);text-underline-offset:6px}
+.rule{color:var(--mu);font-size:22px;margin:0 0 8px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:16px;align-items:center;text-align:left;font-size:25px;padding:16px 20px;background:var(--dk);border:2px solid var(--ln);border-radius:16px;transition:border-color .15s,transform .15s,background .15s,opacity .15s}
+.opt:hover:not(:disabled){border-color:var(--am);transform:translateX(4px)}
+.opt kbd{flex:none;font:700 20px var(--mono);width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:var(--ln)}
+.opt:disabled{opacity:1;cursor:default;color:var(--tx)}
+.opt:disabled:not(.good):not(.bad){opacity:.5}
+.opt.good{border-color:var(--gd);background:#1d5a3b}
+.opt.bad{border-color:var(--bd);background:#5a2a26}
+svg{display:block;margin:10px auto;width:100%;height:auto}
+svg line{stroke:var(--mu);stroke-width:3}
+.nd{cursor:pointer;outline:0}
+.nd circle{fill:var(--dk);stroke:var(--mu);stroke-width:3;transition:fill .15s,stroke .15s}
+.nd text{fill:var(--tx);font:800 28px var(--mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.nd:hover circle,.nd:focus-visible circle{stroke:var(--am);stroke-width:5}
+.nd.on circle{fill:#27533f;stroke:var(--am)}
+.nd.good circle{fill:#1d5a3b;stroke:var(--gd)}
+.nd.bad circle{fill:#5a2a26;stroke:var(--bd)}
+.nd .bd{opacity:0;transition:opacity .15s}
+.nd.on .bd{opacity:1}
+.nd .bd circle{fill:var(--am);stroke:var(--bg);stroke-width:2}
+.nd .bd text{fill:#1a1a10;font-size:16px}
+.seq{min-height:78px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;background:#0b1f18;border-radius:16px;margin:8px 0 14px}
+.seq em{color:var(--mu)}
+.ch{min-width:58px;height:58px;padding:0 10px;display:inline-grid;place-items:center;font:800 32px var(--mono);background:var(--am);color:#1a1a10;border-radius:14px;animation:pop .2s}
+.ch.good{background:var(--gd)}
+.ch.bad{background:var(--bd)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row button,.fb button{padding:14px 26px;border-radius:14px;border:2px solid var(--ln);background:var(--dk);font-weight:700;font-size:22px;transition:border-color .15s,transform .15s}
+.row button:hover:not(:disabled),.fb button:hover{border-color:var(--am)}
+.qc button.pri{background:var(--am);color:#1a1a10;border-color:var(--am)}
+.fb{margin-top:18px;padding:18px 22px;border-radius:16px;border:2px solid;animation:in .25s}
+.fb[hidden]{display:none}
+.fb.good{border-color:var(--gd);background:#14412c}
+.fb.bad{border-color:var(--bd);background:#43211f}
+.fb b{font-size:26px}
+.fb .m{margin:6px 0 14px;font-size:22px}
+.fb .seq{background:#0006;margin:10px 0 0}
+.miss{display:grid;gap:12px;margin:16px 0 22px}
+.miss div{background:#0b1f18;border-radius:14px;padding:14px 18px}
+.miss p{margin:0 0 4px;color:var(--mu)}
+.miss b{color:var(--am);font-size:23px;word-break:break-word}
+@media(max-width:760px){.home{grid-template-columns:1fr}.card{padding:36px 16px}h2{font-size:26px}.opt{font-size:22px}.qc{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const T={pre:['Preorder','Root → Left → Right'],in:['Inorder','Left → Root → Right'],post:['Postorder','Left → Right → Root']};
+/* mcq = [question, CORRECT, wrong, wrong, wrong, explanation]; traversal = {t: tree, k: kind} */
+const SETS=[
+{c:'#f2b84b',q:[
+["The degree of a node is…","the number of subtrees (children) it has","its level in the tree","the number of its ancestors","the height of the tree","Degree = number of subtrees. Leaves have degree 0."],
+["A chain of 3 nodes (root → child → grandchild) has what height? (the root is level 1)","3","2","1","4","Height = the maximum level of any node."],
+{t:"+(-(*(A,B),/(C,D)),/(E,F))",k:"pre"},
+["Which statement defines a binary tree?","No node has more than two children","Every node has exactly two children","All leaves are at the same level","Its values must be sorted","Each node has at most a left and a right subtree."],
+["In an expression tree, the leaves hold…","operands (A, B, C…)","operators (+, *, /)","parentheses","only the root’s value","Operands are leaves; operators are the root and internal nodes."],
+["Building an expression tree from postfix, you read an operator. You…","pop two trees, make them its children, push the new tree","push the operator and wait","pop one tree and attach it on the left","discard the operator","The popped trees become the subtrees of the new operator node."],
+{t:"15(6(3(2,4),7(,13(9,))),18(17,20))",k:"in"},
+["Binary search tree property for a node X:","left keys are smaller, right keys are larger","left keys are larger, right keys are smaller","all keys equal X","keys appear in level order","Everything left of X is smaller; everything right of X is larger."],
+["Each node of a linked binary tree stores…","data, left pointer, right pointer","data and a parent pointer only","data and a level number","left and right sibling only","One data field plus pointers to the left and right subtrees."],
+["Deleting a leaf node from a BST:","remove it immediately","replace it with the minimum of its right subtree","bypass it using its parent’s pointer","rebuild the whole tree","Case 1: a leaf is deleted directly."],
+{t:"A(B(D(H,I),E),C(F,G))",k:"post"}
+]},
+{c:'#5fd68f',q:[
+["Nodes that share the same parent are called…","siblings","ancestors","leaves","a forest","Siblings are children of one parent (e.g. B, C and D under A)."],
+{t:"M(F(B,H(,J)),T(P,W(,Z)))",k:"pre"},
+["A forest is…","a set of n ≥ 0 trees","a tree with more than 10 nodes","a tree made only of leaves","a tree of degree 3","Removing the root of a tree leaves a forest of its subtrees."],
+["Which traversal of an expression tree gives the postfix expression?","postorder","preorder","inorder","level order","Postorder is Left → Right → Root: operands first, operator last."],
+{t:"/(+(A,B),*(C,+(D,E)))",k:"in"},
+["For AB+CDE+*/, which symbol is the root of the expression tree?","/","+","*","A","The last operator of the postfix expression becomes the root."],
+["In the left-child / right-sibling form of a general tree, the right pointer references…","the node’s next sibling","the node’s first child","the node’s parent","the root","Left pointer → first child; right pointer → next sibling."],
+["Searching a BST for a key smaller than the root, you go…","to the left subtree","to the right subtree","back to the parent","to the last leaf","Smaller keys always live in the left subtree."],
+{t:"50(30(20,40),70(60,80(75,)))",k:"post"},
+["Inserting a new key into a BST, it becomes…","a leaf at the last spot on the search path","the new root","the minimum of the right subtree","a sibling of the root","Follow the find path and attach at the end. Time = O(height)."],
+["Deleting a BST node that has one child:","its parent bypasses it and points to its child","replace it with the minimum of its right subtree","delete its entire subtree","swap it with the root","Case 2: adjust the parent’s pointer to bypass the node."]
+]},
+{c:'#7cb7ff',q:[
+["Nodes with degree 0 are called…","leaves (terminal nodes)","non-terminal nodes","roots","siblings","Leaves have no subtrees."],
+{t:"8(3(1,6(4,7)),10(,14(13,)))",k:"pre"},
+["In a tree with branches A → D → H → M, the ancestors of M are…","H, D and A","only H","only A","M’s siblings","Parent, grandparent and so on up to the root are ancestors."],
+["What is the maximum degree of a node in a binary tree?","2","1","3","unlimited","A binary tree allows at most a left and a right child."],
+{t:"+(+(A,*(B,C)),+(/(D,E),F))",k:"post"},
+["Create_Etree sets Max = (n/2) + 1. For n = 7 symbols, Max is…","4","3","7","8","Integer division: 7/2 = 3, then + 1 = 4 stack slots."],
+["Traversal algorithms receive the address of the Sequence variable so that…","updates made in recursive calls are kept","the tree is copied","the sequence is sorted","memory is freed","Each call has its own locals; an address lets all calls update one shared result."],
+{t:"A(B(,D(G,)),C(E,F(,H)))",k:"in"},
+["Inorder traversal of a BST outputs the keys…","in sorted (ascending) order","in descending order","level by level","in random order","That is why inorder traversal of a BST sorts the keys."],
+["Worst-case depth of a BST (keys inserted in sorted order) is…","O(N)","O(log N)","O(1)","O(N²)","The tree degenerates into a chain; average depth is O(log N)."],
+["Deleting a BST node with two children, its key is replaced by…","the minimum key of its right subtree","the key of its parent","the maximum key of its right subtree","the root’s key","Case 3: copy the inorder successor’s key, then delete that successor."]
+]}
+];
+
+const $=document.getElementById('app');
+let st=null;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(s){let i=0,id=0;const P=()=>{let l='';while(i<s.length&&!'(),'.includes(s[i]))l+=s[i++];if(!l)return null;const n={v:l,id:id++};if(s[i]==='('){i++;n.l=P();i++;n.r=P();i++}return n};return P()}
+function lay(r){const L=[];let x=0;(function f(n,d){if(!n)return;f(n.l,d+1);n.x=x++;n.y=d;L.push(n);f(n.r,d+1)})(r,0);return L}
+function ord(n,k,o=[]){if(!n)return o;if(k=='pre')o.push(n);ord(n.l,k,o);if(k=='in')o.push(n);ord(n.r,k,o);if(k=='post')o.push(n);return o}
+function svgTree(L){const mx=Math.max(...L.map(n=>n.x)),my=Math.max(...L.map(n=>n.y)),w=mx*68+90,h=my*92+90,X=n=>45+n.x*68,Y=n=>45+n.y*92;let e='',g='';
+for(const n of L){for(const c of[n.l,n.r])if(c)e+=`<line x1="${X(n)}" y1="${Y(n)}" x2="${X(c)}" y2="${Y(c)}"/>`;
+g+=`<g class="nd" data-a="node" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.v}" transform="translate(${X(n)} ${Y(n)})"><circle r="27"/><text>${n.v}</text><g class="bd"><circle cx="23" cy="-23" r="13"/><text x="23" y="-22"></text></g></g>`}
+return `<svg viewBox="0 0 ${w} ${h}" style="max-width:${Math.round(w*1.3)}px" role="group" aria-label="Binary tree">${e}${g}</svg>`}
+
+function home(){st=null;$.innerHTML=`<div class="home">${SETS.map((s,i)=>`<button class="card" data-a="set" data-i="${i}" style="--c:${s.c}"><span>Set ${i+1}</span><small>${s.q.length} questions</small></button>`).join('')}</div>`;window.scrollTo(0,0)}
+function start(i){st={si:i,s:SETS[i],i:0,score:0,miss:[],done:false,opts:null,picks:[]};show()}
+function show(){const q=st.s.q[st.i],n=st.s.q.length;st.done=false;st.picks=[];st.opts=null;
+let h=`<div class="top"><button class="back" data-a="home">‹ Sets</button><div class="bar"><i style="width:${st.i/n*100}%"></i></div><span>${st.i+1} / ${n}</span></div><div class="qc">`;
+if(Array.isArray(q)){st.opts=sh([[q[1],1],[q[2],0],[q[3],0],[q[4],0]]);
+h+=`<h2>${q[0]}</h2><div class="opts">${st.opts.map((o,i)=>`<button class="opt" data-a="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${o[0]}</span></button>`).join('')}</div>`}
+else{st.L=lay(build(q.t));st.ord=ord(st.L.find(x=>x.y==0),q.k);st.by={};st.L.forEach(x=>st.by[x.id]=x);const m=T[q.k];
+h+=`<h2>Click the nodes in <u>${m[0]}</u> order</h2><p class="rule">${m[1]}</p>${svgTree(st.L)}<div id="seq" class="seq"></div><div class="row"><button data-a="undo">Undo</button><button data-a="reset">Reset</button><button class="pri" data-a="check">Check answer</button></div>`}
+h+=`<div id="fb" class="fb" hidden></div></div>`;$.innerHTML=h;if(!Array.isArray(q))upd();window.scrollTo(0,0)}
+function upd(){const p=st.picks,o=st.ord;
+$.querySelectorAll('.nd').forEach(g=>{const id=+g.dataset.id,j=p.indexOf(id);g.classList.toggle('on',j>=0);g.querySelector('.bd text').textContent=j>=0?j+1:'';g.classList.toggle('good',st.done&&j>=0&&o[j].id==id);g.classList.toggle('bad',st.done&&j>=0&&o[j].id!=id)});
+document.getElementById('seq').innerHTML=p.length?p.map((id,j)=>`<span class="ch${st.done?(o[j].id==id?' good':' bad'):''}">${st.by[id].v}</span>`).join(''):'<em>Tap the nodes in order</em>';
+const b=n=>$.querySelector(`[data-a="${n}"]`);b('undo').disabled=b('reset').disabled=st.done||!p.length;b('check').disabled=st.done||p.length<o.length}
+function fin(ok,msg,qt,ans){if(ok)st.score++;else st.miss.push([qt,ans]);const f=document.getElementById('fb'),last=st.i==st.s.q.length-1;
+f.hidden=false;f.className='fb '+(ok?'good':'bad');f.innerHTML=`<b>${ok?'Correct!':'Not quite'}</b><div class="m">${msg}</div><button class="pri" data-a="next">${last?'See results':'Next question'}</button>`;
+f.querySelector('button').focus({preventScroll:true});f.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function pick(i){if(st.done||!st.opts)return;st.done=true;const q=st.s.q[st.i];
+$.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(st.opts[j][1])b.classList.add('good');else if(j==i)b.classList.add('bad')});
+fin(st.opts[i][1]==1,q[5],q[0],q[1])}
+function check(){if(st.done||st.picks.length<st.ord.length)return;st.done=true;
+const ok=st.picks.every((id,j)=>id==st.ord[j].id),k=T[st.s.q[st.i].k];upd();
+fin(ok,`${k[0]} = ${k[1]}.`+(ok?'':`<div class="seq">${st.ord.map(n=>`<span class="ch">${n.v}</span>`).join('')}</div>`),`Click the nodes in ${k[0]} order`,st.ord.map(n=>n.v).join(' '))}
+function result(){const n=st.s.q.length,p=st.score/n*100;st.opts=null;
+$.innerHTML=`<div class="top"><button class="back" data-a="home">‹ Sets</button></div><div class="qc"><h1>${st.score} / ${n}</h1><p class="rule">${p>=80?'Strong work — you’re ready on this set.':p>=50?'Getting there — review the missed items below.':'Keep practising — review the items below, then retry.'}</p>${st.miss.length?`<div class="miss">${st.miss.map(m=>`<div><p>${m[0]}</p><b>${m[1]}</b></div>`).join('')}</div>`:''}<div class="row"><button class="pri" data-a="retry">Retry this set</button><button data-a="home">All sets</button></div></div>`;window.scrollTo(0,0)}
+
+$.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a;
+if(a=='set')start(+t.dataset.i);else if(a=='home')home();else if(a=='retry')start(st.si);
+else if(!st)return;
+else if(a=='opt')pick(+t.dataset.i);
+else if(a=='node'){const id=+t.dataset.id;if(!st.done&&!st.picks.includes(id)){st.picks.push(id);upd()}}
+else if(a=='undo'){if(!st.done){st.picks.pop();upd()}}
+else if(a=='reset'){if(!st.done){st.picks=[];upd()}}
+else if(a=='check')check();
+else if(a=='next'){st.i++;st.i<st.s.q.length?show():result()}});
+$.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList&&e.target.classList.contains('nd')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('keydown',e=>{if(st&&st.opts&&!st.done&&/^[1-4]$/.test(e.key))pick(+e.key-1)});
+home();
+</script>
+</body>
+</html>
