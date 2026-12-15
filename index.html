@@ -4,1082 +4,632 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSA Visual Learning Portal</title>
+<title>Heap Mastery | DSA Practice</title>
 <style>
-:root {
-  --bg:#080f1e;
-  --panel:#111d32;
-  --panel2:#172640;
-  --line:#263a59;
-  --text:#edf4ff;
-  --muted:#9aacc7;
-  --blue:#3b82f6;
-  --cyan:#22d3ee;
-  --green:#22c55e;
-  --orange:#f59e0b;
-  --red:#ef4444;
+:root{
+ --bg:#071426;--panel:#10243d;--panel2:#173452;
+ --blue:#3b82f6;--light:#93c5fd;--text:#edf5ff;
+ --muted:#a7bdd6;--green:#22c55e;--red:#ef4444;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Segoe UI,Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;background:linear-gradient(145deg,#061326,#102c50);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
 }
-button,input,select {font:inherit}
-button {
-  cursor:pointer;
-  border:0;
-  border-radius:10px;
-  padding:11px 16px;
-  background:var(--blue);
-  color:white;
-  font-weight:700;
-  transition:.2s;
+.container{max-width:950px;margin:auto}
+header{text-align:center;padding:25px 0}
+header h1{font-size:clamp(30px,5vw,45px);margin:10px 0}
+header p,.muted{color:var(--muted);line-height:1.6}
+.eyebrow{font-size:12px;color:var(--light);font-weight:bold;letter-spacing:1.5px}
+.card,.qbox,.lesson{
+ background:var(--panel);border:1px solid #24476c;
+ border-radius:17px;padding:23px;margin-bottom:16px;
 }
-button:hover {filter:brightness(1.15);transform:translateY(-1px)}
-button:disabled {opacity:.35;cursor:not-allowed;transform:none}
-.secondary {background:#263a59}
-.green {background:#15803d}
-.orange {background:#b45309}
-.danger {background:#991b1b}
-header {
-  padding:17px 5%;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  background:#0c1729;
-  position:sticky;
-  top:0;
-  z-index:5;
+h2{margin-top:0}
+h3{color:var(--light)}
+p,li{line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+button{
+ border:0;border-radius:10px;padding:13px 17px;
+ font-size:16px;font-weight:bold;cursor:pointer;
 }
-.logo {font-size:19px;font-weight:900;letter-spacing:.5px}
-.logo span {color:var(--cyan)}
-header small {color:var(--muted)}
-main {max-width:1150px;margin:auto;padding:30px 20px 70px}
-.hidden {display:none!important}
-h1 {font-size:clamp(27px,5vw,43px);margin:8px 0 12px}
-h2 {font-size:24px;margin:0 0 12px}
-h3 {margin:0 0 10px}
-p {line-height:1.7;color:var(--muted)}
-.eyebrow {
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
+button:disabled{opacity:.4;cursor:not-allowed}
+.btn{background:var(--blue);color:white}
+.btn:hover{background:#2563eb}
+.secondary{background:#24476c;color:white}
+.ghost{background:transparent;color:var(--light);border:1px solid #365b80}
+.hidden{display:none!important}
+.note{background:#102c50;border-left:4px solid var(--blue);padding:15px;border-radius:9px;margin:15px 0;color:var(--muted);line-height:1.6}
+.formula{background:#071a30;border:1px solid #24476c;border-radius:10px;padding:13px;overflow-x:auto;margin:12px 0}
+.formula code{font-size:16px;color:#bfdbfe;white-space:nowrap}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.quiz-title{font-size:24px;font-weight:bold;margin-top:6px}
+.progress-wrap{height:8px;background:#1d3857;border-radius:20px;overflow:hidden;margin:15px 0 22px}
+.progress{height:100%;background:var(--blue);width:0}
+.question{font-size:clamp(21px,3.5vw,28px);font-weight:bold;line-height:1.4;margin:22px 0}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:center;gap:13px;text-align:left;width:100%;background:var(--panel2);color:var(--text);border:2px solid transparent}
+.option.selected{border-color:var(--blue)}
+.option.correct{border-color:var(--green)}
+.option.wrong{border-color:var(--red)}
+.letter{background:#24476c;border-radius:8px;padding:9px 12px;color:var(--light)}
+.sequence-instruction{color:var(--muted);margin:15px 0}
+.sequence{
+ display:flex;flex-wrap:wrap;gap:9px;min-height:56px;
+ background:#071a30;border:1px dashed #42658a;
+ border-radius:12px;padding:12px;margin:12px 0;
 }
-.hero {text-align:center;padding:45px 0 35px}
-.hero p {max-width:650px;margin:0 auto}
-.topic-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:20px;
-  margin-top:30px;
+.slot{
+ min-width:43px;height:43px;display:grid;place-items:center;
+ background:#24476c;border-radius:9px;font-weight:bold;font-size:18px;
 }
-.topic-card {
-  background:linear-gradient(145deg,#172945,#101b30);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:25px;
-  cursor:pointer;
-  transition:.2s;
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.num-btn{
+ min-width:57px;min-height:55px;background:#24476c;
+ border:2px solid #42658a;color:white;font-size:20px;
 }
-.topic-card:hover {border-color:var(--cyan);transform:translateY(-4px)}
-.topic-icon {font-size:42px;margin-bottom:16px}
-.topic-card p {min-height:70px}
-.topic-card button {width:100%;margin-top:12px}
-.panel {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:20px;
-  margin:18px 0;
+.num-btn:disabled{opacity:.3}
+.num-btn:active{background:var(--blue)}
+.feedback{margin-top:18px;line-height:1.6}
+.good{color:#86efac}.bad{color:#fca5a5}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:23px}
+.actions-right{display:flex;gap:10px;flex-wrap:wrap}
+.tree-array{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.array-cell{
+ background:#173452;border:1px solid #42658a;
+ border-radius:8px;padding:12px 15px;font-size:19px;font-weight:bold;
 }
-.tabs {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:20px 0;
-}
-.tabs button {background:#1a2b46}
-.tabs button.active {background:var(--blue)}
-.topline {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-.muted {color:var(--muted)}
-.small {font-size:13px}
-.lesson-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
-}
-.lesson {
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:17px;
-}
-.lesson strong {color:var(--cyan)}
-.example {
-  background:#071323;
-  border-left:3px solid var(--cyan);
-  padding:14px;
-  border-radius:8px;
-  margin:14px 0;
-  line-height:1.7;
-}
-.controls {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  align-items:center;
-}
-input,select {
-  background:#071323;
-  color:var(--text);
-  border:1px solid #344968;
-  border-radius:9px;
-  padding:12px;
-  min-width:0;
-}
-input:focus,select:focus {outline:2px solid var(--blue)}
-.input-wide {width:min(100%,280px)}
-label {font-size:13px;color:var(--muted)}
-label select {display:block;margin-top:6px}
-.tree-wrap {
-  overflow:auto;
-  background:#071323;
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:15px 8px;
-  min-height:260px;
-}
-#treeSvg {
-  display:block;
-  width:100%;
-  min-width:500px;
-  height:auto;
-  margin:auto;
-}
-.edge {
-  stroke:#58708f;
-  stroke-width:3;
-  fill:none;
-}
-.node {
-  fill:#1d4ed8;
-  stroke:#93c5fd;
-  stroke-width:3;
-}
-.node.current {
-  fill:#b45309;
-  stroke:#fbbf24;
-  stroke-width:4;
-}
-.node.new {
-  fill:#15803d;
-  stroke:#86efac;
-  stroke-width:4;
-}
-.node-text {
-  fill:white;
-  font-size:17px;
-  font-weight:800;
-  text-anchor:middle;
-  dominant-baseline:middle;
-}
-.step-box {
-  background:#0a192d;
-  border:1px solid var(--line);
-  padding:16px;
-  border-radius:12px;
-  margin-top:14px;
-  min-height:75px;
-}
-.step-title {font-weight:800;color:var(--cyan);margin-bottom:6px}
-.array-row {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
-.array-cell {
-  border:1px solid #3c5577;
-  border-radius:8px;
-  min-width:48px;
-  text-align:center;
-  padding:9px 7px;
-  background:#14243b;
-}
-.array-cell b {display:block;font-size:17px}
-.array-cell small {color:var(--muted)}
-.status {
-  padding:10px 13px;
-  background:#10233a;
-  border-radius:9px;
-  color:#bfdbfe;
-  margin-top:12px;
-}
-.status.good {color:#86efac;background:#0d2a20}
-.status.warn {color:#fcd34d;background:#30240f}
-.quiz-question {font-size:20px;font-weight:800;margin:15px 0}
-.choice {
-  display:block;
-  text-align:left;
-  width:100%;
-  background:#1b2c47;
-  margin:8px 0;
-}
-.choice.correct {background:#166534}
-.choice.wrong {background:#991b1b}
-.progress {
-  height:7px;background:#263a59;border-radius:10px;overflow:hidden;
-}
-.progress div {height:100%;background:var(--cyan);width:0%}
-footer {text-align:center;color:#6f829e;padding:30px 10px}
-@media(max-width:600px) {
-  header {padding:13px 16px}
-  main {padding:20px 13px 50px}
-  .hero {padding:28px 0}
-  .panel {padding:14px}
-  button {padding:11px 12px}
+.result{text-align:center;padding:30px}
+.score{font-size:65px;color:var(--light);font-weight:bold}
+.review{display:grid;gap:12px;margin-top:18px}
+.review-card{background:var(--panel);border:1px solid #24476c;border-radius:12px;padding:17px}
+@media(max-width:600px){
+ body{padding:12px}.card,.qbox,.lesson{padding:17px}
+ .quiz-head{align-items:flex-start}.quiz-title{font-size:20px}
+ button{font-size:14px}
 }
 </style>
 </head>
 <body>
+<div class="container">
 
 <header>
-  <div class="logo">DSA<span>LAB</span> <small> / Visual Learning</small></div>
-  <button class="secondary" id="headerHome" onclick="goHome()">⌂ Topics</button>
+ <div class="eyebrow">CPE 121 • DATA STRUCTURES AND ALGORITHMS</div>
+ <h1>Heap Mastery</h1>
+ <p>Understand the structure. Master the operations. Solve the problems.</p>
 </header>
 
-<main>
-  <!-- TOPIC SELECTION -->
-  <section id="homeScreen">
-    <div class="hero">
-      <div class="eyebrow">Data Structures and Algorithms</div>
-      <h1>Understand Trees Visually.</h1>
-      <p>Learn the concepts, watch how nodes are inserted, and practice building your own trees one step at a time.</p>
-    </div>
+<section id="home">
+ <div class="grid">
+  <div class="card">
+   <div>
+    <div class="eyebrow">PART 01</div>
+    <h2>Learn Heap Fundamentals</h2>
+    <p class="muted">Understand binary heaps, their properties, and array representation.</p>
+   </div>
+   <button class="btn" onclick="showLesson()">Open Lesson</button>
+  </div>
+  <div class="card">
+   <div>
+    <div class="eyebrow">PART 02</div>
+    <h2>Heap Operations</h2>
+    <p class="muted">Practice insertion, sift-up, heapify-down, and extractMax.</p>
+   </div>
+   <button class="btn" onclick="startSet(0)">Start Practice 1</button>
+  </div>
+  <div class="card">
+   <div>
+    <div class="eyebrow">PART 03</div>
+    <h2>Challenge Problems</h2>
+    <p class="muted">Solve more complex Max-Heap and Min-Heap problems.</p>
+   </div>
+   <button class="btn" onclick="startSet(1)">Start Practice 2</button>
+  </div>
+ </div>
+ <div class="note">
+  <strong>How the sequence activity works:</strong>
+  Tap the numbers in the correct order. Your selections will appear in a sequence row. You can undo your last selection or reset the entire sequence.
+ </div>
+</section>
 
-    <div class="topic-grid">
-      <div class="topic-card" onclick="openTopic('heap')">
-        <div class="topic-icon">🌳</div>
-        <div class="eyebrow">Topic 01</div>
-        <h2>Binary Heap</h2>
-        <p>Learn Max-Heap and Min-Heap, complete binary trees, insertion, and heapify operations.</p>
-        <button>Open Heap Learning →</button>
-      </div>
+<section id="lesson" class="hidden">
+ <div class="quiz-head">
+  <div><div class="eyebrow">STUDY MATERIAL</div><h2>Understanding Binary Heaps</h2></div>
+  <button class="ghost" onclick="goHome()">← Back</button>
+ </div>
 
-      <div class="topic-card" onclick="openTopic('bst')">
-        <div class="topic-icon">🌲</div>
-        <div class="eyebrow">Topic 02</div>
-        <h2>Binary Search Tree</h2>
-        <p>Learn left and right comparisons, insertion, searching, deletion, and tree traversals.</p>
-        <button>Open BST Learning →</button>
-      </div>
-    </div>
-  </section>
+ <div class="lesson">
+  <h3>1. What is a Binary Heap?</h3>
+  <p>A Binary Heap is a specialized complete binary tree that follows a specific ordering rule called the Heap-Order Property.</p>
+  <p>It is commonly used to implement priority queues.</p>
+  <h3>2. Two defining properties</h3>
+  <p><strong>Structure Property:</strong> A binary heap must be a complete binary tree. Every level is completely filled except possibly the last level, which is filled from left to right.</p>
+  <p><strong>Heap-Order Property:</strong> The parent and its children must follow the heap's ordering rule.</p>
+  <h3>3. Max-Heap vs Min-Heap</h3>
+  <div class="grid">
+   <div class="formula">
+    <strong>Max-Heap</strong>
+    <p>Parent is greater than or equal to its children.</p>
+    <div class="tree-array"><span class="array-cell">50</span><span class="array-cell">30</span><span class="array-cell">40</span></div>
+    <p class="muted">The maximum value is at the root.</p>
+   </div>
+   <div class="formula">
+    <strong>Min-Heap</strong>
+    <p>Parent is less than or equal to its children.</p>
+    <div class="tree-array"><span class="array-cell">10</span><span class="array-cell">20</span><span class="array-cell">30</span></div>
+    <p class="muted">The minimum value is at the root.</p>
+   </div>
+  </div>
+  <h3>4. Binary Heap vs Binary Search Tree</h3>
+  <p>A Binary Heap follows the complete-tree structure and parent-child heap-order rule.</p>
+  <p>A Binary Search Tree follows a different ordering rule: values in the left subtree are smaller than the node, while values in the right subtree are greater (assuming distinct keys).</p>
+  <h3>5. Array Representation</h3>
+  <p>A binary heap is commonly stored in an array instead of using linked nodes.</p>
+  <div class="formula">
+   <code>Parent(i) = floor((i - 1) / 2)</code><br><br>
+   <code>Left Child(i) = 2i + 1</code><br><br>
+   <code>Right Child(i) = 2i + 2</code>
+  </div>
+  <p>These formulas use <strong>zero-based indexing</strong>.</p>
+  <h3>6. Insertion into a Max-Heap</h3>
+  <ol>
+   <li>Insert the new value at the end of the array.</li>
+   <li>Compare it with its parent.</li>
+   <li>If it is larger than its parent, swap them.</li>
+   <li>Continue until the Max-Heap property is restored.</li>
+  </ol>
+  <p>This process is called <strong>sift-up</strong> or <strong>percolate-up</strong>.</p>
+  <h3>7. Bottom-Up buildHeap()</h3>
+  <ol>
+   <li>Start at the last non-leaf node.</li>
+   <li>Perform heapify-down on that node.</li>
+   <li>Move backward toward the root.</li>
+   <li>Stop after heapifying the root.</li>
+  </ol>
+  <div class="formula"><code>Last non-leaf index = floor(n / 2) - 1</code></div>
+  <h3>8. extractMax()</h3>
+  <ol>
+   <li>Save the root, which is the maximum value.</li>
+   <li>Move the last element to the root.</li>
+   <li>Remove the last array position.</li>
+   <li>Sift the new root down by swapping it with its larger child when necessary.</li>
+  </ol>
+  <h3>9. Time Complexity</h3>
+  <div class="formula">
+   <p>Access maximum: <strong>O(1)</strong></p>
+   <p>Insertion: <strong>O(log n)</strong></p>
+   <p>extractMax: <strong>O(log n)</strong></p>
+   <p>Bottom-up buildHeap: <strong>O(n)</strong></p>
+  </div>
+  <div class="note">Remember: Bottom-up buildHeap is O(n), not O(n log n). It is more efficient than inserting every element individually.</div>
+  <button class="btn" onclick="startSet(0)">I'm ready to practice →</button>
+ </div>
+</section>
 
-  <!-- TOPIC PORTAL -->
-  <section id="topicScreen" class="hidden">
-    <div class="topline">
-      <div>
-        <div class="eyebrow" id="topicEyebrow">TOPIC</div>
-        <h1 id="topicTitle">Binary Heap</h1>
-        <p id="topicDescription"></p>
-      </div>
-      <button class="secondary" onclick="goHome()">← All Topics</button>
-    </div>
+<section id="quiz" class="hidden">
+ <div class="quiz-head">
+  <div>
+   <div class="eyebrow" id="set-label"></div>
+   <div class="quiz-title" id="quiz-title"></div>
+  </div>
+  <button class="ghost" onclick="goHome()">✕ Exit</button>
+ </div>
+ <div id="counter" class="muted"></div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <div id="question-host"></div>
+</section>
 
-    <div class="tabs">
-      <button id="lessonTab" class="active" onclick="showTab('lesson')">📘 Lessons</button>
-      <button id="visualTab" onclick="showTab('visual')">🌳 Visual Lab</button>
-      <button id="practiceTab" onclick="showTab('practice')">✍️ Practice</button>
-    </div>
-
-    <section id="lessonPanel" class="panel"></section>
-
-    <!-- VISUAL LAB -->
-    <section id="visualPanel" class="hidden">
-      <div class="panel">
-        <div class="topline">
-          <div>
-            <div class="eyebrow">Interactive visualization</div>
-            <h2 id="visualTitle">Build your tree</h2>
-            <p id="visualDescription">Insert values and watch what happens.</p>
-          </div>
-          <button class="secondary" onclick="resetExample()">↻ Example</button>
-        </div>
-
-        <div class="controls" style="margin-top:15px">
-          <div>
-            <label for="numberInput">Number to insert</label><br>
-            <input id="numberInput" class="input-wide" type="number" placeholder="Enter a number">
-          </div>
-
-          <div id="heapTypeBox">
-            <label for="heapType">Heap type</label>
-            <select id="heapType" onchange="changeHeapType()">
-              <option value="max">Max-Heap</option>
-              <option value="min">Min-Heap</option>
-            </select>
-          </div>
-
-          <button onclick="startInsertion()">＋ Insert Number</button>
-        </div>
-
-        <div class="status" id="statusMessage">
-          Ready! Insert a number to begin.
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="topline">
-          <div>
-            <h2>Visual Tree</h2>
-            <p class="small">Blue = existing nodes · Orange = node being compared · Green = newly inserted node</p>
-          </div>
-          <span class="eyebrow" id="treeTypeLabel">MAX-HEAP</span>
-        </div>
-
-        <div class="tree-wrap">
-          <svg id="treeSvg" viewBox="0 0 900 300" role="img" aria-label="Visual tree diagram"></svg>
-        </div>
-
-        <div id="arrayArea">
-          <h3 style="margin-top:18px">Heap Array Representation</h3>
-          <p class="small">The array stores the Heap in level-order, from left to right.</p>
-          <div class="array-row" id="arrayDisplay"></div>
-        </div>
-
-        <div class="step-box">
-          <div class="step-title" id="stepTitle">Ready</div>
-          <div id="stepDescription" class="muted">Your tree will appear here.</div>
-          <div class="progress" style="margin-top:13px">
-            <div id="stepProgress"></div>
-          </div>
-          <div class="small muted" id="stepCounter" style="margin-top:7px">No operation in progress.</div>
-        </div>
-
-        <div class="controls" style="margin-top:14px">
-          <button class="secondary" id="prevBtn" onclick="previousStep()" disabled>← Previous</button>
-          <button id="nextBtn" onclick="nextStep()" disabled>Next Step →</button>
-          <button class="orange" onclick="restartSteps()">↻ Restart Steps</button>
-        </div>
-      </div>
-
-      <div class="panel" id="bstTools">
-        <h3>BST Additional Tools</h3>
-        <p class="small">Try searching for a number or display the traversal order of your tree.</p>
-        <div class="controls">
-          <input id="searchInput" type="number" placeholder="Number to search">
-          <button class="secondary" onclick="searchBST()">Search</button>
-          <button class="secondary" onclick="showTraversal('inorder')">Inorder</button>
-          <button class="secondary" onclick="showTraversal('preorder')">Preorder</button>
-          <button class="secondary" onclick="showTraversal('postorder')">Postorder</button>
-        </div>
-        <div id="bstToolResult" class="status">BST tools are ready.</div>
-      </div>
-    </section>
-
-    <!-- PRACTICE -->
-    <section id="practicePanel" class="panel hidden">
-      <div class="eyebrow">Check your understanding</div>
-      <h2>Quick Practice</h2>
-      <p>Answer the questions to test whether you understand insertion.</p>
-      <div class="progress"><div id="quizProgress"></div></div>
-      <div class="quiz-question" id="quizQuestion"></div>
-      <div id="quizChoices"></div>
-      <div id="quizFeedback" class="status hidden"></div>
-      <div class="topline" style="margin-top:15px">
-        <span id="quizCount" class="muted small"></span>
-        <button id="quizNext" onclick="nextQuestion()" disabled>Next Question →</button>
-      </div>
-    </section>
-  </section>
-</main>
-
-<footer>DSA LAB · Learn by seeing, practicing, and understanding.</footer>
+<section id="results" class="hidden">
+ <div class="qbox result">
+  <div class="eyebrow">PRACTICE COMPLETE</div>
+  <div class="score" id="score"></div>
+  <h2 id="result-title"></h2>
+  <p id="result-message" class="muted"></p>
+  <div class="actions" style="justify-content:center">
+   <button class="secondary" onclick="reviewAnswers()">Review Answers</button>
+   <button class="btn" onclick="goHome()">Back to Home</button>
+   <button class="ghost" onclick="retrySet()">Retry</button>
+  </div>
+ </div>
+ <div id="review" class="review hidden"></div>
+</section>
+</div>
 
 <script>
-let topic = "heap";
-let heap = [];
-let bst = null;
-let heapType = "max";
+const MC=(q,opts,correct,why)=>({type:"mc",q,opts,correct,why});
+const SEQ=(q,pool,correct,why)=>({type:"seq",q,pool,correct,why});
 
-let timeline = [];
-let stepIndex = 0;
-let operationActive = false;
-let operationFinal = null;
+const sets=[
+{
+ title:"Heap Operations • Fundamentals",
+ questions:[
+ MC("What are the two defining properties of a Binary Heap?",[
+ "Structure Property and Heap-Order Property",
+ "Root Property and Leaf Property",
+ "Left Property and Right Property",
+ "Sorting Property and Searching Property"
+ ],"Structure Property and Heap-Order Property","A binary heap must be a complete binary tree and follow the heap-order property."),
 
-let quizIndex = 0;
-let quizScore = 0;
-let quizAnswered = false;
+ MC("Which statement describes a Max-Heap?",[
+ "Every parent is greater than or equal to its children",
+ "Every parent is smaller than its children",
+ "The left child is always larger than the right child",
+ "All values are arranged in ascending order"
+ ],"Every parent is greater than or equal to its children","The largest value is stored at the root."),
 
-const $ = id => document.getElementById(id);
+ MC("Which statement describes a Min-Heap?",[
+ "Every parent is smaller than or equal to its children",
+ "Every parent is greater than its children",
+ "The largest value is always at the root",
+ "All values must be negative"
+ ],"Every parent is smaller than or equal to its children","The smallest value is stored at the root."),
 
-function openTopic(which) {
-  topic = which;
-  $("homeScreen").classList.add("hidden");
-  $("topicScreen").classList.remove("hidden");
+ MC("What is the structure property of a Binary Heap?",[
+ "It must be a complete binary tree",
+ "It must be a full binary tree",
+ "It must be a skewed tree",
+ "It must be a binary search tree"
+ ],"It must be a complete binary tree","A complete binary tree fills levels from left to right."),
 
-  const isHeap = topic === "heap";
-  $("topicTitle").textContent = isHeap ? "Binary Heap" : "Binary Search Tree";
-  $("topicEyebrow").textContent = isHeap ? "TOPIC 01 · HEAP" : "TOPIC 02 · BST";
-  $("topicDescription").textContent = isHeap
-    ? "Explore complete binary trees and the Heap property."
-    : "Explore how smaller and greater values find their positions.";
+ MC("In a zero-based heap array, what is the parent index of node i?",[
+ "floor((i - 1) / 2)","2i + 1","2i + 2","i / 2 + 1"
+ ],"floor((i - 1) / 2)","The parent index is floor((i - 1) / 2)."),
 
-  $("visualTitle").textContent = isHeap ? "Binary Heap Visualizer" : "Binary Search Tree Visualizer";
-  $("visualDescription").textContent = isHeap
-    ? "Insert at the next available position, then restore the Heap property."
-    : "Compare from the root and follow the left or right branches until an empty position is found.";
+ MC("What is the left child index of a node at index i?",[
+ "2i + 1","2i + 2","i - 1","floor((i - 1) / 2)"
+ ],"2i + 1","For zero-based indexing, the left child is at 2i + 1."),
 
-  $("heapTypeBox").classList.toggle("hidden", !isHeap);
-  $("arrayArea").classList.toggle("hidden", !isHeap);
-  $("bstTools").classList.toggle("hidden", isHeap);
-  $("treeTypeLabel").textContent = isHeap ? "MAX-HEAP" : "BINARY SEARCH TREE";
+ MC("What is the right child index of a node at index i?",[
+ "2i + 2","2i + 1","i + 2","floor(i / 2)"
+ ],"2i + 2","For zero-based indexing, the right child is at 2i + 2."),
 
-  buildLesson();
-  resetExample();
-  showTab("lesson");
+ MC("What is the time complexity of inserting an element into a Binary Heap?",[
+ "O(log n)","O(1)","O(n)","O(n log n)"
+ ],"O(log n)","Insertion may move the new value from a leaf to the root, at most the height of the tree."),
+
+ MC("What is the time complexity of accessing the maximum element in a Max-Heap?",[
+ "O(1)","O(log n)","O(n)","O(n log n)"
+ ],"O(1)","The maximum element is always at the root."),
+
+ MC("What is the time complexity of bottom-up buildHeap()?",[
+ "O(n)","O(log n)","O(n log n)","O(n²)"
+ ],"O(n)","Bottom-up heap construction takes linear time."),
+
+ MC("What is the last non-leaf index in a zero-based heap array of size n?",[
+ "floor(n / 2) - 1","n - 1","floor(n / 2)","2n + 1"
+ ],"floor(n / 2) - 1","The last non-leaf node is at floor(n / 2) - 1."),
+
+ MC("Which operation removes the maximum element from a Max-Heap?",[
+ "extractMax()","insert()","search()","buildMinHeap()"
+ ],"extractMax()","extractMax removes and returns the root."),
+
+ MC("During Max-Heap insertion, where is the new element initially placed?",[
+ "At the end of the array","At the root","At the leftmost parent","At a random position"
+ ],"At the end of the array","The new value is placed at the next available position to preserve completeness."),
+
+ MC("During Max-Heap heapify-down, which child should be selected for comparison?",[
+ "The larger child","The smaller child","Always the left child","Always the right child"
+ ],"The larger child","The larger child is selected to preserve the Max-Heap property."),
+
+ MC("What is the main difference between a Binary Heap and a Binary Search Tree?",[
+ "A heap follows heap-order while a BST follows left-smaller/right-greater ordering",
+ "A heap cannot be represented by an array",
+ "A BST must always be complete",
+ "A heap stores only negative numbers"
+ ],"A heap follows heap-order while a BST follows left-smaller/right-greater ordering","Their ordering rules and structural requirements differ.")
+ ]
+},
+{
+ title:"Heap Construction • Problem Solving",
+ questions:[
+ SEQ(
+ "Problem 1: Insert [18, 42, 12, 55, 30, 60, 25] one by one into an initially empty Max-Heap. Tap the final heap in level-order.",
+ [18,42,12,55,30,60,25],
+ [60,30,55,18,42,12,25],
+ "The final Max-Heap is [60, 30, 55, 18, 42, 12, 25]."
+ ),
+ SEQ(
+ "Problem 2: After inserting 18, 42, and 12 into an empty Max-Heap, what is the heap in level-order?",
+ [18,42,12],
+ [42,18,12],
+ "42 swaps with 18 during insertion. The 12 stays as the right child."
+ ),
+ SEQ(
+ "Problem 3: Insert 55 into the heap [42, 18, 12]. Tap the resulting heap in level-order.",
+ [42,18,12,55],
+ [55,42,12,18],
+ "55 is inserted at the end, swaps with 18, then swaps with 42."
+ ),
+ SEQ(
+ "Problem 4: Insert 30 into [55, 42, 12, 18]. Tap the resulting heap in level-order.",
+ [55,42,12,18,30],
+ [55,30,12,18,42],
+ "30 swaps with its parent 18, then stops because 30 is smaller than 55."
+ ),
+ SEQ(
+ "Problem 5: Perform bottom-up buildHeap on [10, 25, 15, 40, 50, 30, 35]. Tap the final Max-Heap in level-order.",
+ [10,25,15,40,50,30,35],
+ [50,40,35,10,25,30,15],
+ "Heapify index 2, then index 1, then index 0. The final array is [50, 40, 35, 10, 25, 30, 15]."
+ ),
+ SEQ(
+ "Problem 6: Perform extractMax() on [50, 40, 35, 10, 25, 30, 15]. Tap the updated heap in level-order.",
+ [40,35,30,10,25,15],
+ [40,25,35,10,15,30],
+ "Remove 50, move 15 to the root, then sift down. Swap with 40, then with 25."
+ ),
+ SEQ(
+ "Problem 7: Build a Max-Heap from [8, 3, 10, 1, 6]. Tap the final heap in level-order.",
+ [8,3,10,1,6],
+ [10,6,8,1,3],
+ "Bottom-up heapification produces [10, 6, 8, 1, 3]."
+ ),
+ SEQ(
+ "Problem 8: Build a Max-Heap from [4, 9, 7, 1, 3, 6, 5]. Tap the final heap in level-order.",
+ [4,9,7,1,3,6,5],
+ [9,4,7,1,3,6,5],
+ "Heapify from the last non-leaf node back to the root."
+ ),
+ SEQ(
+ "Problem 9: Insert 70 into the Max-Heap [60, 40, 50, 20, 30, 10]. Tap the resulting heap in level-order.",
+ [60,40,50,20,30,10,70],
+ [70,40,60,20,30,10,50],
+ "70 is inserted at the end, swaps with 50, then swaps with 60."
+ ),
+ SEQ(
+ "Problem 10: Perform extractMax() on [90, 70, 80, 40, 50, 60, 30]. Tap the updated heap in level-order.",
+ [70,60,80,40,50,30],
+ [80,70,60,40,50,30],
+ "Move 30 to the root, swap it with 80, then continue heapifying down."
+ ),
+ SEQ(
+ "Problem 11: Build a Min-Heap from [20, 15, 30, 5, 10]. Tap the final heap in level-order.",
+ [20,15,30,5,10],
+ [5,10,30,20,15],
+ "A Min-Heap places the smallest value at the root. Bottom-up heapification gives [5, 10, 30, 20, 15]."
+ ),
+ SEQ(
+ "Problem 12: Insert 5 into the Min-Heap [10, 20, 15, 30, 40]. Tap the resulting heap in level-order.",
+ [10,20,15,30,40,5],
+ [5,20,10,30,40,15],
+ "5 moves upward past 15, then past 10, until it becomes the root."
+ ),
+ SEQ(
+ "Problem 13: Build a Max-Heap from [12, 7, 18, 3, 9, 15, 20]. Tap the final heap in level-order.",
+ [12,7,18,3,9,15,20],
+ [20,9,18,3,7,15,12],
+ "Bottom-up heapification produces [20, 9, 18, 3, 7, 15, 12]."
+ ),
+ SEQ(
+ "Problem 14: Insert 45 into [40, 25, 35, 10, 20]. Tap the final Max-Heap in level-order.",
+ [40,25,35,10,20,45],
+ [45,25,40,10,20,35],
+ "45 is inserted at the end, swaps with 35, then with 40."
+ ),
+ SEQ(
+ "Problem 15: Perform extractMax() on [70, 50, 60, 20, 40, 30]. Tap the updated heap in level-order.",
+ [50,40,60,20,30],
+ [60,50,30,20,40],
+ "Move 30 to the root, swap with 60, then continue comparing its children."
+ )
+ ]
 }
-
-function goHome() {
-  $("topicScreen").classList.add("hidden");
-  $("homeScreen").classList.remove("hidden");
-}
-
-function showTab(tab) {
-  ["lesson","visual","practice"].forEach(name => {
-    $(name+"Panel").classList.toggle("hidden", name !== tab);
-    $(name+"Tab").classList.toggle("active", name === tab);
-  });
-  if (tab === "practice") startQuiz();
-}
-
-function buildLesson() {
-  if (topic === "heap") {
-    $("lessonPanel").innerHTML = `
-      <div class="eyebrow">Understand the concept</div>
-      <h2>What is a Binary Heap?</h2>
-      <p>A Binary Heap is a complete binary tree that follows a special ordering rule called the Heap property.</p>
-      <div class="lesson-grid">
-        <div class="lesson"><strong>Complete Binary Tree</strong><p>Every level is filled, except possibly the last. The last level fills from left to right.</p></div>
-        <div class="lesson"><strong>Max-Heap</strong><p>Every parent is greater than or equal to its children. The largest value is at the root.</p></div>
-        <div class="lesson"><strong>Min-Heap</strong><p>Every parent is less than or equal to its children. The smallest value is at the root.</p></div>
-      </div>
-      <h3 style="margin-top:25px">How insertion works in a Max-Heap</h3>
-      <div class="example">
-        <b>1.</b> Place the new number in the next available position, from left to right.<br>
-        <b>2.</b> Compare it with its parent.<br>
-        <b>3.</b> If it is bigger than its parent, swap them.<br>
-        <b>4.</b> Continue upward until the Heap property is restored.
-      </div>
-      <h3>Important: Heap array positions</h3>
-      <p>For a zero-based array, if a node is at index i:</p>
-      <div class="example">
-        Left child = 2i + 1<br>
-        Right child = 2i + 2<br>
-        Parent = floor((i - 1) / 2)
-      </div>
-      <h3>Time complexity</h3>
-      <p>Insertion: O(log n) · Peek root: O(1) · Build Heap: O(n)</p>
-      <button onclick="showTab('visual')">Try Heap Insertion →</button>`;
-  } else {
-    $("lessonPanel").innerHTML = `
-      <div class="eyebrow">Understand the concept</div>
-      <h2>What is a Binary Search Tree?</h2>
-      <p>A Binary Search Tree (BST) is a tree where values are arranged according to comparisons.</p>
-      <div class="lesson-grid">
-        <div class="lesson"><strong>Left Child</strong><p>Contains a value smaller than its parent.</p></div>
-        <div class="lesson"><strong>Right Child</strong><p>Contains a value greater than its parent.</p></div>
-        <div class="lesson"><strong>Root</strong><p>The first node at the top of the tree.</p></div>
-      </div>
-      <h3 style="margin-top:25px">How insertion works</h3>
-      <div class="example">
-        <b>1.</b> If the tree is empty, the new number becomes the root.<br>
-        <b>2.</b> Compare the number with the current node.<br>
-        <b>3.</b> Smaller? Go LEFT.<br>
-        <b>4.</b> Greater? Go RIGHT.<br>
-        <b>5.</b> Repeat until you find an empty position. Insert there.
-      </div>
-      <h3>Tree traversals</h3>
-      <div class="lesson-grid">
-        <div class="lesson"><strong>Inorder</strong><p>Left → Root → Right</p></div>
-        <div class="lesson"><strong>Preorder</strong><p>Root → Left → Right</p></div>
-        <div class="lesson"><strong>Postorder</strong><p>Left → Right → Root</p></div>
-      </div>
-      <h3 style="margin-top:20px">Time complexity</h3>
-      <p>Average search and insertion: O(log n). Worst case in a skewed tree: O(n).</p>
-      <button onclick="showTab('visual')">Try BST Insertion →</button>`;
-  }
-}
-
-function resetExample() {
-  heapType = $("heapType").value || "max";
-  if (topic === "heap") {
-    heap = [40,25,30,10];
-    bst = null;
-  } else {
-    bst = null;
-    [50,30,70,20,40].forEach(v => bst = insertPlain(bst,v));
-    heap = [];
-  }
-  timeline = [];
-  stepIndex = 0;
-  operationActive = false;
-  operationFinal = null;
-  $("numberInput").value = "";
-  $("statusMessage").textContent = "Example loaded. Insert a number to watch what happens.";
-  $("stepTitle").textContent = "Ready";
-  $("stepDescription").textContent = "Your next insertion will be explained one step at a time.";
-  $("stepCounter").textContent = "No operation in progress.";
-  $("stepProgress").style.width = "0%";
-  $("prevBtn").disabled = true;
-  $("nextBtn").disabled = true;
-  renderTree(topic === "heap" ? {kind:"heap",values:heap} : {kind:"bst",root:bst});
-  updateArray();
-}
-
-function changeHeapType() {
-  if (topic !== "heap") return;
-  heapType = $("heapType").value;
-  resetExample();
-  $("treeTypeLabel").textContent = heapType.toUpperCase()+"-HEAP";
-  $("statusMessage").textContent = "Heap type changed. Example reset.";
-}
-
-function insertPlain(root,value) {
-  if (!root) return {value,left:null,right:null};
-  if (value < root.value) root.left = insertPlain(root.left,value);
-  else if (value > root.value) root.right = insertPlain(root.right,value);
-  return root;
-}
-
-function cloneTree(node) {
-  if (!node) return null;
-  return {value:node.value,left:cloneTree(node.left),right:cloneTree(node.right)};
-}
-
-function startInsertion() {
-  if (operationActive) {
-    $("statusMessage").textContent = "Finish or restart the current operation before inserting another number.";
-    return;
-  }
-  const value = Number($("numberInput").value);
-  if ($("numberInput").value.trim() === "" || !Number.isFinite(value)) {
-    $("statusMessage").textContent = "Please enter a valid number first.";
-    return;
-  }
-
-  if (topic === "heap") makeHeapTimeline(value);
-  else makeBSTTimeline(value);
-}
-
-function makeHeapTimeline(value) {
-  if (heap.includes(value)) {
-    $("statusMessage").textContent = "That number already exists in this example. Try a different number.";
-    return;
-  }
-
-  const arr = [...heap];
-  const frames = [];
-  const compare = (a,b) => heapType === "max" ? a > b : a < b;
-  const typeName = heapType === "max" ? "Max-Heap" : "Min-Heap";
-
-  frames.push({
-    values:[...arr],
-    title:"Step 1 · Find the next position",
-    description:`We must insert ${value} in the next available position, filling the tree from left to right.`
-  });
-
-  arr.push(value);
-  let index = arr.length - 1;
-  frames.push({
-    values:[...arr],
-    current:index,
-    newIndex:index,
-    title:"Step 2 · Place the new node",
-    description:`${value} is now at the next open position. We have not moved it yet.`
-  });
-
-  if (index === 0) {
-    frames.push({
-      values:[...arr],
-      newIndex:0,
-      title:"The root is inserted",
-      description:`The tree was empty, so ${value} becomes the root.`
-    });
-  }
-
-  while (index > 0) {
-    const parent = Math.floor((index - 1) / 2);
-    frames.push({
-      values:[...arr],
-      current:index,
-      parent,
-      newIndex:index,
-      title:"Step 3 · Compare with the parent",
-      description:`Compare ${arr[index]} with its parent ${arr[parent]}.`
-    });
-
-    if (!compare(arr[index],arr[parent])) {
-      frames.push({
-        values:[...arr],
-        current:index,
-        title:"Stop · Heap property is satisfied",
-        description:`${arr[index]} does not need to move above ${arr[parent]}. The ${typeName} property is satisfied.`
-      });
-      break;
-    }
-
-    const childValue = arr[index];
-    const parentValue = arr[parent];
-    [arr[index],arr[parent]] = [arr[parent],arr[index]];
-
-    frames.push({
-      values:[...arr],
-      current:parent,
-      newIndex:parent,
-      title:"Step 4 · Swap upward",
-      description:`${childValue} is ${heapType === "max" ? "greater" : "smaller"} than ${parentValue}. Swap them! The new number moves upward.`
-    });
-    index = parent;
-  }
-
-  if (index === 0 && frames[frames.length-1].title !== "The root is inserted") {
-    frames.push({
-      values:[...arr],
-      newIndex:0,
-      title:"Insertion complete!",
-      description:`${value} reached the root. The ${typeName} property is now satisfied.`
-    });
-  }
-
-  operationFinal = [...arr];
-  timeline = frames;
-  stepIndex = 0;
-  operationActive = true;
-  $("statusMessage").textContent = "Insertion prepared. Press Next Step to watch it happen.";
-  renderCurrentFrame();
-}
-
-function makeBSTTimeline(value) {
-  let root = cloneTree(bst);
-  const frames = [];
-
-  if (!root) {
-    root = {value,left:null,right:null};
-    frames.push({
-      root:cloneTree(root),
-      current:value,
-      newValue:value,
-      title:"Step 1 · First node",
-      description:`The tree was empty. ${value} becomes the root.`
-    });
-  } else {
-    let current = root;
-    let parent = null;
-    let direction = "";
-
-    while (current) {
-      frames.push({
-        root:cloneTree(root),
-        current:current.value,
-        title:`Compare ${value} with ${current.value}`,
-        description:`Is ${value} smaller or greater than ${current.value}?`
-      });
-
-      if (value === current.value) {
-        $("statusMessage").textContent = "That value already exists. This example does not insert duplicate values.";
-        return;
-      }
-
-      parent = current;
-      if (value < current.value) {
-        direction = "left";
-        if (current.left) {
-          frames.push({
-            root:cloneTree(root),
-            current:current.value,
-            title:"Go LEFT",
-            description:`${value} is smaller than ${current.value}. Follow the left branch.`
-          });
-          current = current.left;
-        } else {
-          frames.push({
-            root:cloneTree(root),
-            current:current.value,
-            title:"Go LEFT · Empty position",
-            description:`${value} is smaller than ${current.value}. Its left position is empty, so insert it there.`
-          });
-          current.left = {value,left:null,right:null};
-          break;
-        }
-      } else {
-        direction = "right";
-        if (current.right) {
-          frames.push({
-            root:cloneTree(root),
-            current:current.value,
-            title:"Go RIGHT",
-            description:`${value} is greater than ${current.value}. Follow the right branch.`
-          });
-          current = current.right;
-        } else {
-          frames.push({
-            root:cloneTree(root),
-            current:current.value,
-            title:"Go RIGHT · Empty position",
-            description:`${value} is greater than ${current.value}. Its right position is empty, so insert it there.`
-          });
-          current.right = {value,left:null,right:null};
-          break;
-        }
-      }
-    }
-    frames.push({
-      root:cloneTree(root),
-      current:value,
-      newValue:value,
-      title:"Insertion complete!",
-      description:`${value} has been placed in its correct BST position. Smaller values stay to the left; greater values stay to the right.`
-    });
-  }
-
-  operationFinal = cloneTree(root);
-  timeline = frames;
-  stepIndex = 0;
-  operationActive = true;
-  $("statusMessage").textContent = "Insertion prepared. Press Next Step to follow the comparisons.";
-  renderCurrentFrame();
-}
-
-function nextStep() {
-  if (!operationActive || stepIndex >= timeline.length - 1) return;
-  stepIndex++;
-  renderCurrentFrame();
-  if (stepIndex === timeline.length - 1) {
-    if (topic === "heap") heap = [...operationFinal];
-    else bst = cloneTree(operationFinal);
-    $("statusMessage").textContent = "Operation complete! You can insert another number.";
-    operationActive = false;
-    updateArray();
-  }
-}
-
-function previousStep() {
-  if (stepIndex <= 0) return;
-  stepIndex--;
-  renderCurrentFrame();
-  operationActive = true;
-}
-
-function restartSteps() {
-  if (!timeline.length) return;
-  stepIndex = 0;
-  operationActive = true;
-  renderCurrentFrame();
-  $("statusMessage").textContent = "Restarted. Follow the insertion again.";
-}
-
-function renderCurrentFrame() {
-  const frame = timeline[stepIndex];
-  if (!frame) return;
-
-  if (topic === "heap") {
-    renderTree({
-      kind:"heap",
-      values:frame.values,
-      current:frame.current,
-      newIndex:frame.newIndex,
-      parent:frame.parent
-    });
-    updateArray(frame.values);
-  } else {
-    renderTree({
-      kind:"bst",
-      root:frame.root,
-      current:frame.current,
-      newValue:frame.newValue
-    });
-  }
-
-  $("stepTitle").textContent = frame.title;
-  $("stepDescription").textContent = frame.description;
-  $("stepCounter").textContent = `Step ${stepIndex+1} of ${timeline.length}`;
-  $("stepProgress").style.width = ((stepIndex+1)/timeline.length*100)+"%";
-  $("prevBtn").disabled = stepIndex === 0;
-  $("nextBtn").disabled = stepIndex === timeline.length-1;
-}
-
-function updateArray(values=heap) {
-  $("arrayDisplay").innerHTML = values.map((v,i) =>
-    `<div class="array-cell"><small>Index ${i}</small><b>${v}</b></div>`
-  ).join("") || '<span class="muted">No values yet.</span>';
-}
-
-function renderTree(data) {
-  const svg = $("treeSvg");
-  const width = 900;
-  const top = 48;
-  const gapY = 105;
-  let nodes = [];
-  let edges = [];
-  let maxDepth = 0;
-
-  if (data.kind === "heap") {
-    const values = data.values || [];
-    values.forEach((value,i) => {
-      const depth = Math.floor(Math.log2(i+1));
-      const first = Math.pow(2,depth)-1;
-      const slot = i-first;
-      const count = Math.pow(2,depth);
-      const x = (slot+0.5)*(width/count);
-      const y = top+depth*gapY;
-      nodes.push({id:i,value,x,y,depth});
-      if (i > 0) {
-        const parent = Math.floor((i-1)/2);
-        edges.push({from:parent,to:i});
-      }
-      maxDepth = Math.max(maxDepth,depth);
-    });
-  } else {
-    const root = data.root;
-    let order = 0;
-    function visit(node,depth) {
-      if (!node) return;
-      visit(node.left,depth+1);
-      nodes.push({id:node.value,value:node.value,depth,order:order++});
-      visit(node.right,depth+1);
-      maxDepth = Math.max(maxDepth,depth);
-    }
-    visit(root,0);
-    const total = Math.max(1,nodes.length);
-    nodes.forEach(node => {
-      node.x = (node.order+0.5)*(width/total);
-      node.y = top+node.depth*gapY;
-    });
-    function connect(node) {
-      if (!node) return;
-      if (node.left) {
-        edges.push({from:node.value,to:node.left.value});
-        connect(node.left);
-      }
-      if (node.right) {
-        edges.push({from:node.value,to:node.right.value});
-        connect(node.right);
-      }
-    }
-    connect(root);
-  }
-
-  const height = Math.max(240,top+maxDepth*gapY+65);
-  svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
-  svg.setAttribute("height",height);
-
-  const findNode = id => nodes.find(n => n.id === id);
-  let output = "";
-
-  edges.forEach(edge => {
-    const a=findNode(edge.from), b=findNode(edge.to);
-    if (a && b) output += `<line class="edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
-  });
-
-  nodes.forEach(node => {
-    let cls = "node";
-    if (data.current !== undefined && node.value === data.current) cls += " current";
-    if (data.newIndex !== undefined && node.id === data.newIndex) cls += " new";
-    if (data.newValue !== undefined && node.value === data.newValue) cls += " new";
-    output += `<circle class="${cls}" cx="${node.x}" cy="${node.y}" r="25"/>`;
-    output += `<text class="node-text" x="${node.x}" y="${node.y}">${node.value}</text>`;
-  });
-
-  if (!nodes.length) {
-    output = `<text x="450" y="130" text-anchor="middle" fill="#9aacc7" font-size="19">Your tree is empty. Insert a number to begin.</text>`;
-  }
-  svg.innerHTML = output;
-}
-
-function searchBST() {
-  if (topic !== "bst") return;
-  const value = Number($("searchInput").value);
-  if ($("searchInput").value.trim() === "") {
-    $("bstToolResult").textContent = "Enter a number to search.";
-    return;
-  }
-  let current = bst;
-  const path = [];
-  while (current) {
-    path.push(current.value);
-    if (value === current.value) {
-      $("bstToolResult").innerHTML = `Found ${value}! Search path: ${path.join(" → ")}`;
-      renderTree({kind:"bst",root:bst,current:value});
-      return;
-    }
-    current = value < current.value ? current.left : current.right;
-  }
-  $("bstToolResult").textContent = `Value ${value} was not found. Search path: ${path.join(" → ") || "Empty tree"}`;
-  renderTree({kind:"bst",root:bst});
-}
-
-function showTraversal(type) {
-  if (topic !== "bst") return;
-  const result = [];
-  function walk(node) {
-    if (!node) return;
-    if (type === "preorder") result.push(node.value);
-    walk(node.left);
-    if (type === "inorder") result.push(node.value);
-    walk(node.right);
-    if (type === "postorder") result.push(node.value);
-  }
-  walk(bst);
-  $("bstToolResult").textContent = `${type.toUpperCase()}: ${result.join(" → ") || "Empty tree"}`;
-  renderTree({kind:"bst",root:bst});
-}
-
-// PRACTICE QUESTIONS
-const heapQuiz = [
-  {
-    q:"In a Binary Heap, where is a new node placed first?",
-    a:["At the root","At the next available position from left to right","At the largest branch","Anywhere"],
-    c:1,
-    e:"A Heap must remain a complete binary tree. So we fill the next available position from left to right."
-  },
-  {
-    q:"In a Max-Heap, what should happen if a new child is greater than its parent?",
-    a:["Swap upward","Delete the parent","Move to the rightmost position","Stop immediately"],
-    c:0,
-    e:"The larger value must be above the smaller value, so the child swaps with its parent."
-  },
-  {
-    q:"What is the root of a Max-Heap?",
-    a:["Smallest value","Middle value","Largest value","Last inserted value"],
-    c:2,
-    e:"The largest value is at the root of a Max-Heap."
-  },
-  {
-    q:"What is the first insertion rule for a Min-Heap?",
-    a:["Place at the root","Place at the next available position","Always go right","Sort all values"],
-    c:1,
-    e:"Just like a Max-Heap, insertion first preserves the complete-tree shape."
-  }
 ];
 
-const bstQuiz = [
-  {
-    q:"In a Binary Search Tree, where does a smaller value go?",
-    a:["Right","Left","At the root","Anywhere"],
-    c:1,
-    e:"Smaller values go to the left."
-  },
-  {
-    q:"Where does a greater value go in a BST?",
-    a:["Left","Right","At the root","At the bottom-left"],
-    c:1,
-    e:"Greater values go to the right."
-  },
-  {
-    q:"What happens when you insert the first value into an empty BST?",
-    a:["It becomes the root","It becomes the left child","It becomes the right child","It is rejected"],
-    c:0,
-    e:"The first value becomes the root because the tree is empty."
-  },
-  {
-    q:"Insert 20 into a BST whose root is 50. Which direction do you take?",
-    a:["Right","Left","Both directions","No direction"],
-    c:1,
-    e:"20 is smaller than 50, so go left."
-  },
-  {
-    q:"Which traversal visits Left, Root, then Right?",
-    a:["Preorder","Postorder","Inorder","Level order"],
-    c:2,
-    e:"Inorder is Left → Root → Right."
-  }
-];
+let currentSet=0,qi=0,answers=[],lastSet=0;
+let selected=[],currentOptions=[];
 
-function startQuiz() {
-  quizIndex = 0;
-  quizScore = 0;
-  quizAnswered = false;
-  renderQuestion();
+function hideAll(){
+ ["home","lesson","quiz","results"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden")}
+function showLesson(){hideAll();document.getElementById("lesson").classList.remove("hidden")}
+
+function shuffle(a){
+ let b=[...a];
+ for(let i=b.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [b[i],b[j]]=[b[j],b[i]];
+ }
+ return b;
 }
 
-function renderQuestion() {
-  const questions = topic === "heap" ? heapQuiz : bstQuiz;
-  const q = questions[quizIndex];
-  $("quizQuestion").textContent = q.q;
-  $("quizCount").textContent = `Question ${quizIndex+1} of ${questions.length}`;
-  $("quizProgress").style.width = (quizIndex/questions.length*100)+"%";
-  $("quizFeedback").classList.add("hidden");
-  $("quizNext").disabled = true;
-  $("quizNext").textContent = quizIndex === questions.length-1 ? "See Results" : "Next Question →";
-  $("quizChoices").innerHTML = "";
+function startSet(i){
+ currentSet=i;lastSet=i;qi=0;
+ answers=sets[i].questions.map(()=>null);
+ hideAll();
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("set-label").textContent=`PRACTICE ${i+1}`;
+ document.getElementById("quiz-title").textContent=sets[i].title;
+ renderQuestion();
+}
 
-  q.a.forEach((answer,i) => {
-    const btn = document.createElement("button");
-    btn.className = "choice";
-    btn.textContent = String.fromCharCode(65+i)+". "+answer;
-    btn.onclick = () => answerQuestion(i);
-    $("quizChoices").appendChild(btn);
+function renderQuestion(){
+ const q=sets[currentSet].questions[qi];
+ selected=[];
+ document.getElementById("counter").textContent=
+ `Question ${qi+1} of ${sets[currentSet].questions.length}`;
+ document.getElementById("progress").style.width=
+ `${qi/sets[currentSet].questions.length*100}%`;
+
+ let html=`<div class="qbox">
+ <div class="eyebrow">${q.type==="seq"?"TAP THE CORRECT SEQUENCE":"MULTIPLE CHOICE"}</div>
+ <div class="question">${q.q}</div>`;
+
+ if(q.type==="mc"){
+  currentOptions=shuffle(q.opts);
+  html+=`<div class="options">${currentOptions.map((o,i)=>`
+   <button class="option" id="opt-${i}" onclick="chooseMC(${i})">
+    <span class="letter">${String.fromCharCode(65+i)}</span>${o}
+   </button>`).join("")}</div>`;
+ }else{
+  const pool=shuffle(q.pool);
+  html+=`
+   <div class="note">
+    <strong>Your task:</strong> Tap every number in the correct order to construct the resulting heap in level-order, from root to last node.
+   </div>
+   <div class="eyebrow">YOUR ANSWER SEQUENCE</div>
+   <div class="sequence" id="sequence"></div>
+   <p class="sequence-instruction">Tap the numbers below. Your selected numbers will appear above.</p>
+   <div class="pool" id="pool">
+    ${pool.map((n,i)=>`<button class="num-btn" id="num-${i}" onclick="pickNumber(${n},${i})">${n}</button>`).join("")}
+   </div>
+   <div class="actions">
+    <button class="ghost" onclick="undoNumber()">↶ Undo</button>
+    <button class="secondary" onclick="resetSequence()">Reset Sequence</button>
+   </div>`;
+ }
+ html+=`
+ <div id="feedback" class="feedback"></div>
+ <div class="actions">
+  <button class="ghost" onclick="previous()" ${qi===0?"disabled":""}>← Previous</button>
+  <div class="actions-right">
+   <button class="btn" id="submit" onclick="submitAnswer()" ${answers[qi]===null?"disabled":""}>${qi===sets[currentSet].questions.length-1?"Finish Practice":"Submit Answer"}</button>
+  </div>
+ </div></div>`;
+
+ document.getElementById("question-host").innerHTML=html;
+
+ if(answers[qi]!==null)showSaved();
+}
+
+function chooseMC(i){
+ if(answers[qi]!==null)return;
+ const q=sets[currentSet].questions[qi];
+ const selectedAnswer=currentOptions[i];
+ answers[qi]=selectedAnswer;
+ const correct=selectedAnswer===q.correct;
+ currentOptions.forEach((o,j)=>{
+  const b=document.getElementById("opt-"+j);
+  b.disabled=true;
+  if(o===q.correct)b.classList.add("correct");
+  if(j===i&&!correct)b.classList.add("wrong");
+ });
+ showFeedback(correct,q.correct,q.why);
+}
+
+function pickNumber(n,i){
+ if(answers[qi]!==null)return;
+ selected.push({n,i});
+ document.getElementById("num-"+i).disabled=true;
+ renderSequence();
+ document.getElementById("submit").disabled=selected.length!==sets[currentSet].questions[qi].correct.length;
+}
+
+function renderSequence(){
+ const box=document.getElementById("sequence");
+ box.innerHTML=selected.map((item,i)=>
+ `<div class="slot">${item.n}</div>`).join("");
+}
+
+function undoNumber(){
+ if(!selected.length)return;
+ const item=selected.pop();
+ document.getElementById("num-"+item.i).disabled=false;
+ renderSequence();
+ document.getElementById("submit").disabled=selected.length!==sets[currentSet].questions[qi].correct.length;
+}
+
+function resetSequence(){
+ if(answers[qi]!==null)return;
+ selected=[];
+ document.querySelectorAll(".num-btn").forEach(b=>b.disabled=false);
+ renderSequence();
+ document.getElementById("submit").disabled=true;
+}
+
+function submitAnswer(){
+ if(answers[qi]!==null)return;
+ const q=sets[currentSet].questions[qi];
+ if(q.type==="seq"){
+  if(selected.length!==q.correct.length)return;
+  answers[qi]=selected.map(x=>x.n);
+  const correct=answers[qi].every((n,i)=>n===q.correct[i]);
+  document.querySelectorAll(".num-btn").forEach(b=>b.disabled=true);
+  showFeedback(correct,q.correct.join(", "),q.why);
+ }else{
+  return;
+ }
+}
+
+function showFeedback(correct,answer,why){
+ document.getElementById("feedback").innerHTML=`
+ <p class="${correct?"good":"bad"}"><strong>${correct?"✓ Correct!":"✗ Not quite."}</strong></p>
+ <p>Correct answer: <strong>${Array.isArray(answer)?answer.join(", "):answer}</strong></p>
+ <p class="muted">${why}</p>`;
+ const submit=document.getElementById("submit");
+ submit.disabled=false;
+ submit.textContent=qi===sets[currentSet].questions.length-1?"Finish Practice":"Next Question →";
+ submit.onclick=nextQuestion;
+}
+
+function showSaved(){
+ const q=sets[currentSet].questions[qi];
+ const answer=answers[qi];
+ const correct=q.type==="mc"?answer===q.correct:
+ answer.every((n,i)=>n===q.correct[i]);
+ showFeedback(correct,q.type==="mc"?q.correct:q.correct.join(", "),q.why);
+ if(q.type==="mc"){
+  currentOptions.forEach((o,i)=>{
+   const b=document.getElementById("opt-"+i);
+   b.disabled=true;
+   if(o===q.correct)b.classList.add("correct");
+   if(o===answer&&!correct)b.classList.add("wrong");
   });
+ }
 }
 
-function answerQuestion(index) {
-  if (quizAnswered) return;
-  quizAnswered = true;
-  const questions = topic === "heap" ? heapQuiz : bstQuiz;
-  const q = questions[quizIndex];
-  const buttons = [...$("quizChoices").children];
-
-  buttons.forEach((button,i) => {
-    button.disabled = true;
-    if (i === q.c) button.classList.add("correct");
-    if (i === index && i !== q.c) button.classList.add("wrong");
-  });
-
-  if (index === q.c) quizScore++;
-  $("quizFeedback").classList.remove("hidden");
-  $("quizFeedback").className = "status "+(index === q.c ? "good" : "warn");
-  $("quizFeedback").textContent = (index === q.c ? "Correct! " : "Not quite. ")+q.e;
-  $("quizNext").disabled = false;
+function nextQuestion(){
+ if(answers[qi]===null)return;
+ if(qi<sets[currentSet].questions.length-1){
+  qi++;renderQuestion();
+ }else showResults();
 }
 
-function nextQuestion() {
-  const questions = topic === "heap" ? heapQuiz : bstQuiz;
-  quizIndex++;
-  if (quizIndex >= questions.length) {
-    $("quizQuestion").textContent = `You scored ${quizScore} out of ${questions.length}!`;
-    $("quizChoices").innerHTML = "";
-    $("quizFeedback").className = "status good";
-    $("quizFeedback").textContent = quizScore === questions.length
-      ? "Excellent! You got every question correct."
-      : "Good effort! Review the lessons and try again.";
-    $("quizProgress").style.width = "100%";
-    $("quizNext").textContent = "Try Again";
-    $("quizNext").disabled = false;
-    $("quizNext").onclick = () => {
-      $("quizNext").onclick = nextQuestion;
-      startQuiz();
-    };
-    return;
-  }
-  quizAnswered = false;
-  renderQuestion();
+function previous(){
+ if(qi>0){qi--;renderQuestion();}
 }
 
-$("quizNext").onclick = nextQuestion;
+function showResults(){
+ hideAll();
+ document.getElementById("results").classList.remove("hidden");
+ const qs=sets[currentSet].questions;
+ const score=qs.reduce((s,q,i)=>{
+  if(answers[i]===null)return s;
+  if(q.type==="mc")return s+(answers[i]===q.correct?1:0);
+  return s+(answers[i].every((n,j)=>n===q.correct[j])?1:0);
+ },0);
+ document.getElementById("score").textContent=`${score}/${qs.length}`;
+ document.getElementById("result-title").textContent=
+ score>=qs.length*.9?"Excellent work!":score>=qs.length*.7?"Great progress!":"Keep practicing!";
+ document.getElementById("result-message").textContent=
+ `You answered ${score} out of ${qs.length} questions correctly.`;
+ document.getElementById("review").classList.add("hidden");
+}
+
+function reviewAnswers(){
+ const qs=sets[currentSet].questions;
+ const box=document.getElementById("review");
+ box.classList.remove("hidden");
+ box.innerHTML=qs.map((q,i)=>{
+  const answer=answers[i];
+  const correct=q.type==="mc"?answer===q.correct:
+  answer!==null&&answer.every((n,j)=>n===q.correct[j]);
+  const showAnswer=q.type==="mc"?q.correct:q.correct.join(", ");
+  const yourAnswer=q.type==="mc"?(answer??"Not answered"):
+   (answer?answer.join(", "):"Not answered");
+  return `<div class="review-card">
+   <div class="eyebrow">QUESTION ${i+1}</div>
+   <p><strong>${q.q}</strong></p>
+   <p class="${correct?"good":"bad"}">Your answer: ${yourAnswer}</p>
+   <p class="good">Correct answer: ${showAnswer}</p>
+   <p class="muted">${q.why}</p>
+  </div>`;
+ }).join("");
+ box.scrollIntoView({behavior:"instant",block:"start"});
+}
+
+function retrySet(){startSet(lastSet)}
 </script>
 </body>
 </html>
